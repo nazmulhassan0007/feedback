@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Designer Performance Rating – PEN UX/UI Team</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--brand:#334155;--brand-text:#fff;--focus:#94a3b8;
+--good:#16a34a;--good-bg:#dcfce7;--warn:#d97706;--warn-bg:#fef3c7;--bad:#dc2626;--bad-bg:#fee2e2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--line:#334155;--soft:#0f172a;--brand:#cbd5e1;--brand-text:#0f172a;--focus:#64748b;
+--good:#4ade80;--good-bg:#14532d;--warn:#fbbf24;--warn-bg:#451a03;--bad:#f87171;--bad-bg:#450a0a;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:880px;margin:0 auto;padding:32px 20px 56px}
+header h1{font-size:24px;line-height:1.25;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:20px}
+.field{margin-bottom:22px}
+.q{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.q small{font-weight:400;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-text)}
+select,input[type=text],textarea{width:100%;font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+select:focus,input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.crit{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.crit:first-child{border-top:0}
+.crit>span{font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rb{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13px;font-weight:500;padding:8px 10px;border-radius:8px;cursor:pointer}
+.rb input{margin:0;width:16px;height:16px;flex:none;cursor:pointer;accent-color:var(--brand)}
+.rb:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.rb[data-v="Doing Good"] input{accent-color:var(--good)}
+.rb[data-v="Needs Improvement"] input{accent-color:var(--warn)}
+.rb[data-v="Falling Behind"] input{accent-color:var(--bad)}
+.rb[data-v="Doing Good"]:has(input:checked){background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.rb[data-v="Needs Improvement"]:has(input:checked){background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.rb[data-v="Falling Behind"]:has(input:checked){background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ovbox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.ovbox .hint{font-size:12px;color:var(--muted);max-width:520px}
+.ovpill{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.p-good{background:var(--good-bg);color:var(--good);border-color:transparent}.p-warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}.p-bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.actions{display:flex;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{border:0;background:var(--brand);color:var(--brand-text);font:inherit;font-weight:600;font-size:14px;padding:11px 20px;border-radius:10px;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.msg{font-size:13px;color:var(--muted)} .msg.err{color:var(--bad)}
+.done{text-align:center;padding:36px 24px} .done h2{margin:0 0 6px;font-size:20px} .done p{margin:0 0 20px;color:var(--muted)}
+.hidden{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:560px){.row2{grid-template-columns:1fr}.crit{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Designer Performance Rating</h1>
+    <p>Share quick feedback on a UX/UI designer you worked with. Takes about 2 minutes. Responses are visible only to the UX/UI Design Lead.</p>
+  </header>
+  <div class="card" id="formCard">
+    <div class="field"><span class="q">Designer</span><div class="chips" id="designers"></div></div>
+    <div class="field row2">
+      <div><label class="q" for="month">Review month</label><select id="month"></select></div>
+      <div><label class="q" for="project">Project <small>(optional)</small></label><input type="text" id="project" placeholder="e.g. corteXgrip" maxlength="80"></div>
+    </div>
+    <div class="field"><span class="q">Performance rating <small>(choose one for each area)</small></span><div id="crits"></div></div>
+    <div class="field"><span class="q">Overall</span>
+      <div class="ovbox"><span class="ovpill" id="ovpill">Rate all areas</span><span class="hint">Calculated automatically: Doing Good = 3, Needs Improvement = 2, Falling Behind = 1. Average ≥ 2.5 Doing Good, ≥ 1.75 Needs Improvement, below that Falling Behind.</span></div></div>
+    <div class="field"><label class="q" for="good">What went well? <small>(optional)</small></label><textarea id="good" maxlength="800"></textarea></div>
+    <div class="field"><label class="q" for="improve">What could be better? <small>(optional)</small></label><textarea id="improve" maxlength="800"></textarea></div>
+    <div class="field row2">
+      <div><label class="q" for="name">Your name</label><input type="text" id="name" maxlength="80" autocomplete="name"></div>
+      <div><label class="q" for="role">Role or department <small>(optional)</small></label><input type="text" id="role" placeholder="e.g. Product Manager" maxlength="80"></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="actions">
+      <button class="btn" id="submit" disabled>Submit review</button>
+      <span class="msg" id="msg">Choose a designer, rate all eight areas and add your name.</span>
+    </div>
+  </div>
+  <div class="card done hidden" id="doneCard">
+    <h2>Thank you</h2>
+    <p>Your review has been sent to the UX/UI Design Lead.</p>
+    <button class="btn ghost" id="again">Review another designer</button>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+const DESIGNERS=["Abdul Khaleque","Dipu Paul","Sifat","Mohammad Aquib Ainan"];
+const CRITERIA=["Work Quality","Communication","Team Collaboration","Reliability","Punctuality","Initiative","Adaptability","Work Ethic"];
+const PTS={"Doing Good":3,"Needs Improvement":2,"Falling Behind":1};
+function calcOverall(r){const v=CRITERIA.map(c=>PTS[r[c]]).filter(Boolean);if(!v.length)return null;const a=v.reduce((s,x)=>s+x,0)/v.length;return {avg:a,label:a>=2.5?"Doing Good":a>=1.75?"Needs Improvement":"Falling Behind"};}
+const pillClass=v=>v==="Doing Good"?"p-good":v==="Needs Improvement"?"p-warn":"p-bad";
+const OVERALL=["Doing Good","Needs Improvement","Falling Behind"];
+const MONTHS=(()=>{const o=[];const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);for(let i=0;i<4;i++){o.push(d.toLocaleString("en-GB",{month:"long",year:"numeric"}));d.setMonth(d.getMonth()+1);}return o;})();
+const _ep=(window.REVIEW_CONFIG&&window.REVIEW_CONFIG.endpoint)||"";const ENDPOINT=/^https:\/\/script\.google\.com\//.test(_ep)?_ep:"";
+const state={designer:null,ratings:{}};
+const $=id=>document.getElementById(id);
+const el=(t,a={},x)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;};
+function group(container,btn){[...container.children].forEach(c=>c.setAttribute("aria-pressed",c===btn));}
+DESIGNERS.forEach(n=>{const b=el("button",{class:"chip","aria-pressed":"false",type:"button"},n);b.onclick=()=>{state.designer=n;group($("designers"),b);check();};$("designers").append(b);});
+MONTHS.forEach((m,i)=>$("month").append(el("option",{value:m},m)));
+CRITERIA.forEach((cr,ci)=>{const row=el("div",{class:"crit"});row.append(el("span",{},cr));const seg=el("div",{class:"seg",role:"radiogroup","aria-label":cr});
+  OVERALL.forEach(v=>{const lab=el("label",{class:"rb","data-v":v});const inp=el("input",{type:"radio",name:"crit"+ci,value:v});
+    inp.onchange=()=>{if(inp.checked){state.ratings[cr]=v;check();}};lab.append(inp,el("span",{},v));seg.append(lab);});
+  row.append(seg);$("crits").append(row);});
+function showOverall(){const o=calcOverall(state.ratings);const p=$("ovpill");
+  if(!o){p.textContent="Rate all areas";p.className="ovpill";return;}
+  p.textContent=o.label+" \u00b7 "+o.avg.toFixed(2);p.className="ovpill "+pillClass(o.label);}
+$("name").addEventListener("input",check);
+function ready(){return state.designer&&CRITERIA.every(c=>state.ratings[c])&&$("name").value.trim();}
+function check(){showOverall();$("submit").disabled=!ready();$("msg").className="msg";
+  $("msg").textContent=!ENDPOINT?"Form is not connected yet (endpoint missing in config.js).":ready()?"Ready to submit.":"Choose a designer, rate all eight areas and add your name.";}
+$("submit").onclick=async()=>{
+  if(!ready()||!ENDPOINT)return;
+  if($("website").value){return;}
+  $("submit").disabled=true;$("msg").textContent="Sending…";
+  const o=calcOverall(state.ratings);const fields={designer:state.designer,month:$("month").value,project:$("project").value.trim()};
+  CRITERIA.forEach(c=>fields[c]=state.ratings[c]);
+  const body=new URLSearchParams({...fields,score:o.avg.toFixed(2),overall:o.label,
+    went_well:$("good").value.trim(),could_be_better:$("improve").value.trim(),name:$("name").value.trim(),role:$("role").value.trim()});
+  try{
+    await fetch(ENDPOINT,{method:"POST",mode:"no-cors",body});
+    $("formCard").classList.add("hidden");$("doneCard").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
+  }catch(e){$("msg").textContent="Could not send. Check your connection and try again.";$("msg").className="msg err";$("submit").disabled=false;}
+};
+$("again").onclick=()=>{state.designer=null;state.ratings={};document.querySelectorAll('#crits input[type=radio]').forEach(i=>i.checked=false);
+  document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute("aria-pressed","false"));["project","good","improve"].forEach(i=>$(i).value="");
+  $("doneCard").classList.add("hidden");$("formCard").classList.remove("hidden");check();};
+check();
+</script>
+</body>
+</html>
